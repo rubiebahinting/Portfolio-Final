@@ -42,4 +42,16 @@ if (form) {
       status.textContent = 'Sorry, your message was not sent. Please try again.';
     }
   });
+
+  document.getElementById('gmail').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    const subject = encodeURIComponent('Hello from ' + form.elements.name.value);
+    const body = encodeURIComponent(form.elements.message.value);
+    const to = 's25101307@stu.edu.tw';
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    } else {
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank');
+    }
+  });
 }
