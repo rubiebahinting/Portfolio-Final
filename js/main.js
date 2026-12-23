@@ -25,17 +25,21 @@ menuButton.addEventListener('click', () => {
 
 const form = document.getElementById('contact-form');
 if (form) {
-  form.addEventListener('submit', (event) => {
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const subject = encodeURIComponent('Hello from ' + form.elements.name.value);
-    const body = encodeURIComponent(document.getElementById('message').value);
-    const to = 's25101307@stu.edu.tw';
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      // Phones and tablets: open the email app
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    } else {
-      // Computers: open a ready-to-send Gmail message in a new tab
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank');
+    status.textContent = 'Sending...';
+    try {
+      const response = await fetch('https://formspree.io/f/xpprorgo', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error('Not sent');
+      form.reset();
+      status.textContent = 'Message sent! Thank you.';
+    } catch (error) {
+      status.textContent = 'Sorry, your message was not sent. Please try again.';
     }
   });
 }
