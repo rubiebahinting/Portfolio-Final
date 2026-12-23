@@ -1,6 +1,6 @@
 # Rubie Bahinting - Portfolio
 
-Four-page responsive portfolio website (Home, About, Projects, Contact) made with HTML and CSS.
+Four-page responsive portfolio website (Home, About, Projects, Contact) made with HTML, CSS and JavaScript.
 
 ## Structure
 
