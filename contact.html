@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Rubie Bahinting</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><img src="images/avatar.png" width="48" height="48" alt="">Rubie 巴興婷</a>
+    <div class="tools">
+      <button type="button" id="theme" aria-label="Switch light or dark mode">🌙</button>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    </div>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+  </header>
+  <main>
+    <h1>Contact</h1>
+    <section>
+      <p>Have a project in mind, or want to hang out and play? Say hello and I'll reply within 2-3 minutes.</p>
+      <address><p><a href="mailto:s25101307@stu.edu.tw">s25101307@stu.edu.tw</a></p></address>
+    </section>
+    <section>
+      <h2>Send me a message</h2>
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button type="submit" class="button outline">Send message</button>
+        <p>If nothing opens, email me at s25101307@stu.edu.tw.</p>
+      </form>
+    </section>
+    <div class="pager"><a class="button outline" href="projects.html">← Previous</a></div>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>

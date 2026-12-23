@@ -1,0 +1,70 @@
+:root { --accent: #c2185b; --on-accent: #fff; --bg: #fff7fa; --card: #fff; --text: #2b2d42; --muted: #6b6d80; --hero-a: #ffd6e8; --hero-b: #ffeef5; --line: #f3c6d9; }
+:root[data-theme="dark"] { --accent: #ff8cbc; --on-accent: #2a0d1a; --bg: #1b1218; --card: #2a1c25; --text: #fbeaf2; --muted: #c9aebc; --hero-a: #4a1f35; --hero-b: #2a1c25; --line: #55304a; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, "Noto Sans TC", sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; background: var(--card); padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.logo img { border-radius: 50%; border: 2px solid var(--accent); }
+.tools { display: flex; gap: .5rem; }
+.tools button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .9rem; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: .75rem; cursor: pointer; }
+nav { width: 100%; }
+nav ul { list-style: none; }
+nav a { display: block; padding: .6rem .75rem; color: var(--text); text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent); }
+.js nav { display: none; }
+.js nav.open { display: block; }
+#menu { display: none; }
+.js #menu { display: block; }
+
+main { flex: 1; width: 100%; max-width: 62rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; color: var(--accent); }
+h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+section { margin-bottom: 2rem; }
+section p { margin-bottom: .75rem; }
+
+.hero { padding: 2.5rem 1.25rem; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); border-radius: 1.25rem; }
+.hero h1 { color: var(--text); }
+.hero em { font-style: normal; color: var(--accent); }
+h1 span[lang] { white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.button { display: inline-block; font: inherit; font-weight: 600; background: var(--accent); color: var(--on-accent); padding: .65rem 1.4rem; border: 2px solid var(--accent); border-radius: .75rem; text-decoration: none; cursor: pointer; }
+.button.outline { background: transparent; color: var(--accent); }
+
+.cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+article, form { background: var(--card); padding: 1.25rem; border-radius: 1rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.biz { display: block; width: 100%; max-width: 28rem; height: auto; border-radius: .75rem; margin-bottom: .75rem; }
+.art { max-width: 18rem; margin-inline: auto; }
+address { font-style: normal; }
+address ul { list-style: none; }
+
+form { display: flex; flex-direction: column; gap: .5rem; max-width: 32rem; }
+input, textarea { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: .6rem; padding: .6rem; }
+form .button { align-self: flex-start; margin-top: .5rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1.25rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+/* Tablet and up */
+@media (min-width: 600px) {
+  header, footer { padding-inline: 2rem; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 2.6rem; }
+}
+
+/* Desktop */
+@media (min-width: 960px) {
+  .cards { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .hero { padding: 4rem 2.5rem; }
+}
+
+/* Pink headings, name, menu and labels */
+.logo, h1, .hero h1, h2, nav a, label, .tools button { color: var(--accent); }
+.logo img { width: 36px; height: 36px; }
+
+.pager { display: flex; justify-content: space-between; gap: .75rem; }
+.pager .next { margin-left: auto; }
+.actions { justify-content: space-between; }
+#menu { font-size: 1.35rem; }
+@media (max-width: 599px) { .actions { flex-direction: column; align-items: center; } .actions .button { min-width: 12rem; text-align: center; } }
